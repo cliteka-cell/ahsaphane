@@ -184,6 +184,7 @@ def derle(yayin: bool, taban_url: str, cikti: Path, yol_on_eki: str = "") -> Non
     kat_ad = {k["id"]: k for k in kategoriler}
     for k in kategoriler:
         k["urunler"] = [u for u in urunler if u["kategori"] == k["id"]]
+        k["wa"] = wa_link(site["whatsapp"], f"Merhaba, web sitenizden yazıyorum. {k['ad']} hakkında bilgi almak istiyorum.")
     for u in urunler:
         u["kat"] = kat_ad[u["kategori"]]
         u["wa"] = wa_link(site["whatsapp"], f"Merhaba, No {u['numara']} {u['kat']['tekil'].lower()} hakkında bilgi almak istiyorum.")

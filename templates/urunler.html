@@ -11,18 +11,36 @@
     </ul>
   </nav>
 
-  {% for k in kategoriler %}
+  {% for k in kategoriler if k.urunler %}
   <section class="kat-bolum" id="{{ k.id }}" aria-labelledby="b-{{ k.id }}">
     <h2 id="b-{{ k.id }}">{{ k.ad }}</h2>
     <p>{{ k.aciklama | metin }}</p>
-    {% if k.urunler %}
     <div class="urunler">
       {% for u in k.urunler %}{{ p.urun_karti(u, gorsel) }}{% endfor %}
     </div>
-    {% else %}
-    <div class="kat-bos">Bu bölümün ürünleri eklenecek. Şimdilik bilgi için <a href="{{ wa_genel }}" rel="noopener">WhatsApp’tan yazabilir</a> ya da <a href="{{ tel_link }}">arayabilirsiniz</a>.</div>
-    {% endif %}
   </section>
   {% endfor %}
+
+  {% set bos_gruplar = kategoriler | rejectattr("urunler") | list %}
+  {% if bos_gruplar %}
+  <section class="kat-bolum" aria-labelledby="b-yakinda">
+    <h2 id="b-yakinda">Yakında eklenecekler</h2>
+    <p>Bu grupların ürünleri ve numaraları yakında eklenecek. Şimdilik bilgi için yazabilir ya da <a href="{{ tel_link }}">arayabilirsiniz</a>.</p>
+    <div class="yakinda">
+      {% for k in bos_gruplar %}
+      <article class="yakinda-kart" id="{{ k.id }}" aria-labelledby="b-{{ k.id }}">
+        <div class="yakinda-foto">
+          {% if k.kapak %}{{ gorsel.genis(k.kapak, "", sizes="140px") }}{% else %}{{ p.cizim(k.id) }}{% endif %}
+        </div>
+        <div class="yakinda-bilgi">
+          <h3 id="b-{{ k.id }}">{{ k.ad }}</h3>
+          {% if k.aciklama is bilinmiyor %}<p class="yakinda-not">Açıklama: {{ SOR }}</p>{% else %}<p class="yakinda-not">{{ k.aciklama }}</p>{% endif %}
+          <a class="yakinda-link" href="{{ k.wa }}" rel="noopener">{{ p.ikon("wa") }} WhatsApp’tan sorun</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
 </div>
 {% endblock %}

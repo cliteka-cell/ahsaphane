@@ -82,6 +82,12 @@ def hazirla() -> None:
     temiz.paste(kat)
     temiz.save(CIKTI / "kat-dikmeler.jpg", quality=92, optimize=True)
     print(f"{'kat-dikmeler.jpg':28s} {kat.size[0]:4d}x{kat.size[1]:<4d}  <- {DUVAR}")
+    # Hakkımızda bölümü: duvarın sol kısmı (4:5). x < 880: 7 numaranın üstündeki yeşil kalem izi dışarıda kalır.
+    atolye = duvar.crop((0, 180, 880, 1280))
+    temiz = Image.new("RGB", atolye.size)
+    temiz.paste(atolye)
+    temiz.save(CIKTI / "atolye-duvar.jpg", quality=92, optimize=True)
+    print(f"{'atolye-duvar.jpg':28s} {atolye.size[0]:4d}x{atolye.size[1]:<4d}  <- {DUVAR}")
     for no, ust, alt, sola, saga in DIKMELER:
         kirp = dikme_kirp(duvar, ust, alt, sola, saga)
         temiz = Image.new("RGB", kirp.size)

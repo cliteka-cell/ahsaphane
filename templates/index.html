@@ -34,7 +34,7 @@
           {% if k.kapak %}
           {{ gorsel.genis(k.kapak, "", sizes="(min-width: 960px) 270px, (min-width: 700px) 31vw, 46vw") }}
           {% else %}
-          <span class="bos"><svg viewBox="0 0 28 96" aria-hidden="true"><rect x="7" y="0" width="14" height="96" rx="2" fill="#D9B48A"/><rect x="4" y="22" width="20" height="7" rx="2" fill="#C9A274"/><rect x="4" y="66" width="20" height="7" rx="2" fill="#C9A274"/></svg>Fotoğraf yakında</span>
+          <span class="bos">{{ p.cizim(k.id) }}Fotoğraf yakında</span>
           {% endif %}
         </div>
         <div class="kategori-ad">{{ k.ad }}
@@ -98,21 +98,24 @@
 
 <section class="bolum bolum-acik" id="hakkimizda">
   <div class="kap hakkinda">
-    <div>
+    <div class="hakkinda-metin">
       <span class="ust-baslik">Hakkımızda</span>
       <h2>Alaplı’da bir ahşap atölyesi</h2>
       <p>{{ site.ad }}, Zonguldak’ın Alaplı ilçesinde ahşap torna ve merdiven işleri yapan bir atölyedir. Dikme, baba ve küpeşteleri kendi atölyemizde üretiyoruz.</p>
       <p>Kayın, meşe ve çam ile çalışıyoruz. Ürünleri lake, boyalı, cilalı ya da ham olarak hazırlıyoruz.</p>
       <p>Yaptığımız işleri Instagram’da <a href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">@{{ site.instagram }}</a> hesabında paylaşıyoruz.</p>
+      <div class="bilgi-kutu">
+        <dl>
+          <dt>Usta</dt><dd>{{ site.usta_adi | metin }}</dd>
+          <dt>Kuruluş</dt><dd>{{ site.kurulus_yili | metin }}</dd>
+          <dt>Atölye</dt><dd>{{ site.adres.ilce }}, {{ site.adres.il }}</dd>
+          <dt>Satış</dt><dd>{{ site.satis_turleri | liste }}</dd>
+        </dl>
+      </div>
     </div>
-    <div class="bilgi-kutu">
-      <dl>
-        <dt>Usta</dt><dd>{{ site.usta_adi | metin }}</dd>
-        <dt>Kuruluş</dt><dd>{{ site.kurulus_yili | metin }}</dd>
-        <dt>Atölye</dt><dd>{{ site.adres.ilce }}, {{ site.adres.il }}</dd>
-        <dt>Satış</dt><dd>{{ site.satis_turleri | liste }}</dd>
-      </dl>
-    </div>
+    <figure class="hakkinda-foto">
+      {{ gorsel.genis("atolye-duvar.jpg", "Duvarda dizili ahşap dikme modellerimiz", sizes="(min-width: 960px) 440px, 92vw") }}
+    </figure>
   </div>
 </section>
 
