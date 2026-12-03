@@ -1,4 +1,5 @@
-"""docs/fotograf-rehberi/rehber.html içindeki 6 kartı ayrı ayrı PNG olarak kaydeder (WhatsApp için 1080x1350)."""
+"""docs/fotograf-rehberi/rehber.html içindeki 6 kartı ayrı ayrı PNG (WhatsApp için 1080x1350)
+ve hepsini tek bir rehber.pdf olarak (her kart bir sayfa, yazılar vektör) kaydeder."""
 import sys
 from pathlib import Path
 
@@ -22,6 +23,15 @@ def ciz() -> None:
         for i in range(1, 7):
             sayfa.locator(f"#k{i}").screenshot(path=str(KLASOR / f"rehber-{i}.png"))
             print(f"rehber-{i}.png")
+        # PDF: her kart kendi sayfasında, kenar boşluğu yok, gri arka plan yok.
+        sayfa.add_style_tag(content=(
+            "@page { size: 1080px 1350px; margin: 0; }"
+            "body { background: none; }"
+            ".kart { margin: 0; break-after: page; }"
+            ".kart:last-of-type { break-after: auto; }"))
+        sayfa.pdf(path=str(KLASOR / "rehber.pdf"), width="1080px", height="1350px",
+                  print_background=True, prefer_css_page_size=True)
+        print("rehber.pdf")
         tarayici.close()
 
 

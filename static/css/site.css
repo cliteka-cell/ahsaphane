@@ -104,11 +104,12 @@ p { margin: 0 0 1em; }
 }
 .ust-ic {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: 14px 16px;
   padding-top: 14px;
-  padding-bottom: 14px;
+  padding-bottom: 0;
 }
 .marka { color: #fff; text-decoration: none; display: block; }
 .marka-ad {
@@ -138,14 +139,17 @@ p { margin: 0 0 1em; }
   display: none;
 }
 .ust-tel:hover { background: rgba(255,255,255,.12); }
+/* Telefonda menü markanın altında, ekran boyunca ayrı bir satır; masaüstünde markanın yanında. */
 .menu {
+  order: 3;
+  flex: 0 0 calc(100% + 2 * var(--kenar));
+  margin: 0 calc(-1 * var(--kenar));
   border-top: 1px solid rgba(255,255,255,.14);
 }
 .menu ul {
   list-style: none;
-  margin: 0 auto;
+  margin: 0;
   padding: 0 var(--kenar);
-  max-width: var(--genislik);
   display: flex;
 }
 .menu li { flex: 1; }
@@ -295,7 +299,12 @@ p { margin: 0 0 1em; }
   position: relative;
   overflow: hidden;
 }
-/* Yüzde yükseklik bu kutuda çözülmüyor; görsel kutuya mutlak konumla oturtulur. */
+/* Yüzde yükseklik bu kutuda çözülmüyor; görsel kutuya mutlak konumla oturtulur.
+   Kenarlar yumuşakça lacivert zemine karışır; dar fotoğrafın kenarında renk farkı (dikiş) görünmez. */
+.urun-foto img, .diger-liste .kucuk img {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 16%, #000 84%, transparent);
+}
 .urun-foto img { position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%; object-fit: contain; }
 .urun-foto .bos { color: var(--ahsap); text-align: center; padding: 12px; font-size: 1rem; }
 .urun-no {
@@ -390,16 +399,25 @@ body.cubuklu { --alt-cubuk: calc(80px + env(safe-area-inset-bottom)); }
   .ust-tel { display: inline-block; }
   .alt-cubuk { display: none; }
   body.cubuklu { --alt-cubuk: 0px; }
-  .menu ul { justify-content: flex-start; gap: 8px; }
+  .ust-ic { flex-wrap: nowrap; padding-bottom: 14px; gap: 24px; }
+  .menu { order: 0; flex: 0 0 auto; margin: 0 0 0 auto; border-top: 0; }
+  .menu ul { padding: 0; gap: 4px; }
   .menu li { flex: 0 0 auto; }
-  .menu a { padding: 14px 22px; }
-  .kapak-ic { grid-template-columns: 1.05fr 1fr; align-items: stretch; max-width: none; }
-  .kapak-foto img { height: 100%; min-height: 560px; }
-  .kapak-metin { padding: 64px max(var(--kenar), calc((100vw - var(--genislik)) / 2 + var(--kenar))) 64px 56px; align-self: center; }
+  .menu a { padding: 12px 18px 8px; border-radius: 10px 10px 0 0; }
+  /* Kapak ilk ekrana sığsın: düğmeler katlama çizgisinin altında kalmasın. */
+  .kapak-ic { grid-template-columns: 1.05fr 1fr; align-items: stretch; max-width: none; min-height: clamp(520px, calc(100vh - 150px), 660px); }
+  .kapak-foto { min-height: 100%; }
+  .kapak h1 { font-size: clamp(2.5rem, 4.3vw, 3.75rem); }
+  .kapak-foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .kapak-metin { padding: 56px max(var(--kenar), calc((100vw - var(--genislik)) / 2 + var(--kenar))) 56px 56px; align-self: center; }
   .kategoriler { grid-template-columns: repeat(4, 1fr); }
   .urunler { grid-template-columns: repeat(4, 1fr); }
   .isler { grid-template-columns: repeat(3, 1fr); }
-  .urun-sayfa { grid-template-columns: minmax(280px, 420px) 1fr; align-items: start; gap: 48px; }
+  .urun-sayfa { grid-template-columns: minmax(260px, 380px) 1fr; align-items: start; gap: 56px; }
+  /* Diğer ürünler şeridi satırı doldursun, kaydırma gerekmesin. */
+  .diger-liste { flex-wrap: wrap; overflow: visible; }
+  .diger-liste li { flex: 1 0 104px; max-width: 150px; }
+  .diger-liste a { width: auto; }
   .hakkinda { grid-template-columns: 1.4fr 1fr; gap: 48px; }
   .iletisim { grid-template-columns: 1fr 1fr; gap: 48px; }
   .alt-ic { grid-template-columns: 1.2fr 1fr 1fr; }

@@ -35,15 +35,15 @@
         <span class="marka-ad">{{ site.ad }}</span>
         <span class="marka-alt">{{ site.alt_baslik }}</span>
       </a>
+      <nav class="menu" aria-label="Ana menü">
+        <ul>
+          <li><a href="{{ kok }}/urunler/" {% if sayfa == "urunler" %}aria-current="page"{% endif %}>Ürünler</a></li>
+          <li><a href="{{ kok }}/isler/" {% if sayfa == "isler" %}aria-current="page"{% endif %}>İşlerimiz</a></li>
+          <li><a href="{{ kok }}/#iletisim">İletişim</a></li>
+        </ul>
+      </nav>
       <a class="ust-tel" href="{{ tel_link }}">{{ p.ikon("tel") }} {{ site.telefon }}</a>
     </div>
-    <nav class="menu" aria-label="Ana menü">
-      <ul>
-        <li><a href="{{ kok }}/urunler/" {% if sayfa == "urunler" %}aria-current="page"{% endif %}>Ürünler</a></li>
-        <li><a href="{{ kok }}/isler/" {% if sayfa == "isler" %}aria-current="page"{% endif %}>İşlerimiz</a></li>
-        <li><a href="{{ kok }}/#iletisim">İletişim</a></li>
-      </ul>
-    </nav>
   </header>
 
   <main id="icerik">
