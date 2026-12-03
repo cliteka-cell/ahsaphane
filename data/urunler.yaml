@@ -1,0 +1,161 @@
+# Ürün kataloğu. Site, PDF katalog ve broşür buradan üretilir.
+#
+# NUMARA KURALLARI (bozulursa basılı broşürle site birbirini tutmaz):
+#   - Numaralar (numara alanı) 1'den başlar, kategoriler boyunca devam eder.
+#   - Bir numara bir kez verildi mi asla başka ürüne verilmez.
+#   - Ürün satıştan kalkınca silinmez: "emekli: true" yapılır. Sitede görünmez, numarası boş kalır.
+#   - Yeni ürün her zaman en büyük numaranın bir fazlasını alır.
+#
+# KATEGORİ: kapak = kategori kutusundaki fotoğraf (photos/src). Yoksa "" bırakın.
+#
+# ALANLAR:
+#   kesit_cm : kare kesit kenarı, cm (ör. 4.5). Bilinmiyorsa "?".
+#   boy_cm   : satılan boylar, cm listesi (ör. [85, 90, 100]). Bilinmiyorsa "?".
+#   agac     : liste, site.yaml'daki ağaç türlerinden (ör. ["Kayın", "Meşe"]). Bilinmiyorsa "?".
+#   yuzey    : liste, site.yaml'daki yüzey seçeneklerinden. Bilinmiyorsa "?".
+#   durum    : "Stokta" veya "Siparişe göre". Bilinmiyorsa "?".
+#   foto     : photos/src içindeki dosya adı. Henüz yoksa "?".
+#   teyit    : dayı bu ürünün bilgilerini WhatsApp'tan onayladı mı? Yayın için hepsi true olmalı.
+#   kaynak   : bilginin nereden geldiği (iç not, sitede görünmez).
+
+kategoriler:
+  - id: dikme
+    tekil: "Dikme"
+    ad: "Dikmeler"
+    kapak: "kat-dikmeler.jpg"
+    aciklama: "Merdiven korkuluğu için ahşap dikmeler."
+  - id: baba
+    tekil: "Baba"
+    ad: "Babalar"
+    kapak: "is-oluklu-baba.jpg"
+    aciklama: "?"
+  - id: kupeste
+    tekil: "Küpeşte"
+    ad: "Küpeşteler"
+    kapak: "is-kavisli-kupeste.jpg"
+    aciklama: "?"
+  - id: baslik
+    tekil: "Başlık"
+    ad: "Başlıklar"
+    kapak: ""
+    aciklama: "?"
+  - id: ferforje
+    tekil: "Ferforje korkuluk"
+    ad: "Ferforje Korkuluklar"
+    kapak: "is-ferforje-u.jpg"
+    aciklama: "?"
+  - id: basamak
+    tekil: "Basamak"
+    ad: "Basamak ve Merdiven Kaplama"
+    kapak: "is-doner-basamak.jpg"
+    aciklama: "?"
+  - id: sehpa
+    tekil: "Sehpa"
+    ad: "Sehpalar"
+    kapak: ""
+    aciklama: "?"
+  - id: torna
+    tekil: "Torna işi"
+    ad: "Diğer Torna İşleri"
+    kapak: ""
+    aciklama: "?"
+
+urunler:
+  - numara: 1
+    kategori: dikme
+    foto: dikme-01.jpg
+    kesit_cm: "?"
+    boy_cm: "?"
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Duvar fotoğrafı (a9fee696), soldan 1. tam model. Ölçü yazılmamış. Soru 11."
+
+  - numara: 2
+    kategori: dikme
+    foto: dikme-02.jpg
+    kesit_cm: "?"
+    boy_cm: "?"
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Duvar fotoğrafı (a9fee696), 2. model. Ölçü yazılmamış. Soru 11."
+
+  - numara: 3
+    kategori: dikme
+    foto: dikme-03.jpg
+    kesit_cm: "?"
+    boy_cm: "?"
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Duvar fotoğrafı (a9fee696), 3. model. Ölçü yazılmamış. Soru 11."
+
+  - numara: 4
+    kategori: dikme
+    foto: dikme-04.jpg
+    kesit_cm: "?"
+    boy_cm: "?"
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Duvar fotoğrafı, 4. model. 4,5'lik çizgisi bu modele değiyor ama içinde mi belli değil. Soru 9 ve 11."
+
+  - numara: 5
+    kategori: dikme
+    foto: dikme-05.jpg
+    kesit_cm: 4.5
+    boy_cm: [85, 90, 100]
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Dayının fotoğraf notu (09fea994): '4.5*4.5 boy85-90-100 cm', çizgi bu modeli içine alıyor. Soru 9."
+
+  - numara: 6
+    kategori: dikme
+    foto: dikme-06.jpg
+    kesit_cm: 4.5
+    boy_cm: [85, 90, 100]
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Dayının fotoğraf notu (09fea994): '4.5*4.5 boy85-90-100 cm', çizgi bu modeli içine alıyor. Soru 9."
+
+  - numara: 7
+    kategori: dikme
+    foto: "?"
+    kesit_cm: 5.5
+    boy_cm: [85, 90]
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Dayının fotoğraf notu (a9fee696): '5.5 boy 85-90'. İki fotoğrafta da üstünde çizgi var, temiz fotoğraf bekleniyor (Soru 27). Soru 10."
+
+  - numara: 8
+    kategori: dikme
+    foto: dikme-08.jpg
+    kesit_cm: 5.5
+    boy_cm: [85, 90]
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Dayının fotoğraf notu (a9fee696): '5.5 boy 85-90'. Foto 09fea994'ten (temiz). Soru 10."
+
+  - numara: 9
+    kategori: dikme
+    foto: dikme-09.jpg
+    kesit_cm: 5.5
+    boy_cm: [85, 90]
+    agac: "?"
+    yuzey: "?"
+    durum: "?"
+    teyit: false
+    kaynak: "Dayının fotoğraf notu (a9fee696): '5.5 boy 85-90'. Foto 09fea994'ten (temiz). Soru 10."

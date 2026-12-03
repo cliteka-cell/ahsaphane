@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block baslik %}Ürün Kataloğu · {{ site.ad }}{% endblock %}
+{% block aciklama %}{{ site.ad }} ürün kataloğu: ahşap dikme, baba, küpeşte ve daha fazlası. Her ürünün bir numarası var; numarayı WhatsApp'tan yazın, fiyat bilgisi alın.{% endblock %}
+{% block icerik %}
+<div class="kap" style="padding-top:36px; padding-bottom:64px">
+  <h1>Ürün Kataloğu</h1>
+  <p class="giris">Her ürünün bir numarası var. Beğendiğiniz ürünün numarasını WhatsApp’tan yazın; fiyat ve teslim bilgisini size iletelim.</p>
+  <nav aria-label="Ürün grupları">
+    <ul class="kat-menu">
+      {% for k in kategoriler %}<li><a href="#{{ k.id }}">{{ k.ad }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+
+  {% for k in kategoriler %}
+  <section class="kat-bolum" id="{{ k.id }}" aria-labelledby="b-{{ k.id }}">
+    <h2 id="b-{{ k.id }}">{{ k.ad }}</h2>
+    <p>{{ k.aciklama | metin }}</p>
+    {% if k.urunler %}
+    <div class="urunler">
+      {% for u in k.urunler %}{{ p.urun_karti(u, gorsel) }}{% endfor %}
+    </div>
+    {% else %}
+    <div class="kat-bos">Bu bölümün ürünleri eklenecek. Şimdilik bilgi için <a href="{{ wa_genel }}" rel="noopener">WhatsApp’tan yazabilir</a> ya da <a href="{{ tel_link }}">arayabilirsiniz</a>.</div>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

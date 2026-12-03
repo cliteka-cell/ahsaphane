@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block icerik %}
+
+<section class="kapak">
+  <div class="kapak-ic">
+    <div class="kapak-foto">
+      {{ gorsel.genis("is-beyaz-korkuluk.jpg", "Beyaz dikme ve babalı, koyu renk küpeşteli merdiven korkuluğu", sizes="(min-width: 960px) 52vw, 100vw", tembel=False, kapak=True) }}
+    </div>
+    <div class="kapak-metin">
+      <h1>Ahşap korkuluk ve merdiven işleri</h1>
+      <p class="giris">Merdiven korkuluğu için dikme, baba ve küpeşteleri Alaplı’daki atölyemizde üretiyoruz. Beğendiğiniz modelin numarasını WhatsApp’tan yazın, size dönelim.</p>
+      <div class="dugmeler">
+        <a class="dugme dugme-wa" href="{{ wa_genel }}" rel="noopener">{{ p.ikon("wa") }} WhatsApp’tan yazın</a>
+        <a class="dugme dugme-acik" href="{{ kok }}/urunler/">Ürünleri görün</a>
+      </div>
+      <ul class="kapak-ozellik">
+        <li>{{ site.agac_turleri | join(" · ") }}</li>
+        <li>{{ site.yuzey_secenekleri | join(" · ") }}</li>
+        <li>Toptan satış</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="bolum" id="urunler">
+  <div class="kap">
+    <span class="ust-baslik">Ürünlerimiz</span>
+    <h2>Her ürünün bir numarası var</h2>
+    <p class="giris">Fiyat sorarken ya da sipariş verirken ürünün numarasını söylemeniz yeterli.</p>
+    <div class="kategoriler">
+      {% for k in kategoriler %}
+      <a class="kategori" href="{{ kok }}/urunler/#{{ k.id }}">
+        <div class="kategori-foto">
+          {% if k.kapak %}
+          {{ gorsel.genis(k.kapak, "", sizes="(min-width: 960px) 270px, (min-width: 700px) 31vw, 46vw") }}
+          {% else %}
+          <span class="bos"><svg viewBox="0 0 28 96" aria-hidden="true"><rect x="7" y="0" width="14" height="96" rx="2" fill="#D9B48A"/><rect x="4" y="22" width="20" height="7" rx="2" fill="#C9A274"/><rect x="4" y="66" width="20" height="7" rx="2" fill="#C9A274"/></svg>Fotoğraf yakında</span>
+          {% endif %}
+        </div>
+        <div class="kategori-ad">{{ k.ad }}
+          <small>{% if k.urunler %}{{ k.urunler | length }} model{% else %}Ürünler eklenecek{% endif %}</small>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="bolum bolum-acik">
+  <div class="kap">
+    <span class="ust-baslik">Sipariş</span>
+    <h2>Nasıl sipariş verilir?</h2>
+    <ol class="adimlar">
+      <li><strong>Modeli seçin</strong>Katalogda beğendiğiniz ürünün numarasına bakın.</li>
+      <li><strong>Bize yazın</strong>WhatsApp’tan numarayı, ölçüyü ve adedi yazın ya da arayın.</li>
+      <li><strong>Fiyatı öğrenin</strong>Fiyatı ve teslim süresini size bildirelim.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="bolum bolum-koyu">
+  <div class="kap">
+    <span class="ust-baslik">Seçenekler</span>
+    <h2>Ağaç ve yüzey seçenekleri</h2>
+    <div class="secenekler">
+      <div class="secenek">
+        <h3>Ağaç</h3>
+        <ul>{% for a in site.agac_turleri %}<li>{{ a }}</li>{% endfor %}</ul>
+      </div>
+      <div class="secenek">
+        <h3>Yüzey</h3>
+        <ul>{% for a in site.yuzey_secenekleri %}<li>{{ a }}</li>{% endfor %}</ul>
+      </div>
+      <div class="secenek">
+        <h3>Satış</h3>
+        <ul>{% for a in site.satis_turleri %}<li>{{ a | metin }}</li>{% endfor %}</ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bolum">
+  <div class="kap">
+    <span class="ust-baslik">İşlerimiz</span>
+    <h2>Yaptığımız işlerden</h2>
+    <p class="giris">Tamamladığımız merdiven ve korkuluk işlerinden bazıları.</p>
+    <div class="isler">
+      {% for i in isler if i.vitrin %}
+      <figure class="is">
+        {{ gorsel.genis(i.foto, i.aciklama, sizes="(min-width: 960px) 370px, (min-width: 700px) 46vw, 92vw") }}
+        <figcaption>{{ i.aciklama }}{% if i.yer %}, {{ i.yer }}{% endif %}</figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    <div class="bolum-alt"><a class="dugme dugme-cizgi" href="{{ kok }}/isler/">Tüm işleri görün</a></div>
+  </div>
+</section>
+
+<section class="bolum bolum-acik" id="hakkimizda">
+  <div class="kap hakkinda">
+    <div>
+      <span class="ust-baslik">Hakkımızda</span>
+      <h2>Alaplı’da bir ahşap atölyesi</h2>
+      <p>{{ site.ad }}, Zonguldak’ın Alaplı ilçesinde ahşap torna ve merdiven işleri yapan bir atölyedir. Dikme, baba ve küpeşteleri kendi atölyemizde üretiyoruz.</p>
+      <p>Kayın, meşe ve çam ile çalışıyoruz. Ürünleri lake, boyalı, cilalı ya da ham olarak hazırlıyoruz.</p>
+      <p>Yaptığımız işleri Instagram’da <a href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">@{{ site.instagram }}</a> hesabında paylaşıyoruz.</p>
+    </div>
+    <div class="bilgi-kutu">
+      <dl>
+        <dt>Usta</dt><dd>{{ site.usta_adi | metin }}</dd>
+        <dt>Kuruluş</dt><dd>{{ site.kurulus_yili | metin }}</dd>
+        <dt>Atölye</dt><dd>{{ site.adres.ilce }}, {{ site.adres.il }}</dd>
+        <dt>Satış</dt><dd>{{ site.satis_turleri | liste }}</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="bolum bolum-koyu" id="iletisim">
+  <div class="kap iletisim">
+    <div>
+      <span class="ust-baslik">İletişim</span>
+      <h2>Bize ulaşın</h2>
+      <address class="adres">
+        <strong>{{ site.ad }}</strong><br>
+        {{ site.adres.satir }}<br>
+        {{ site.adres.ilce }} / {{ site.adres.il }}
+      </address>
+      <p style="margin-top:18px">Çalışma saatleri: {{ site.calisma_saatleri | metin }}</p>
+    </div>
+    <div class="dugmeler">
+      <a class="dugme dugme-wa" href="{{ wa_genel }}" rel="noopener">{{ p.ikon("wa") }} WhatsApp’tan yazın</a>
+      <a class="dugme dugme-acik" href="{{ tel_link }}">{{ p.ikon("tel") }} Arayın: {{ site.telefon }}</a>
+      {% if site.harita_konum is bilinmiyor %}
+      <span class="dugme dugme-pasif">{{ p.ikon("harita") }} Yol tarifi&nbsp;{{ SOR }}</span>
+      {% else %}
+      <a class="dugme dugme-acik" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ site.harita_konum }}" rel="noopener">{{ p.ikon("harita") }} Yol tarifi alın</a>
+      {% endif %}
+      <a class="dugme dugme-acik" href="mailto:{{ site.eposta }}">{{ p.ikon("posta") }} {{ site.eposta }}</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

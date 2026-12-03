@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block baslik %}Sayfa bulunamadı · {{ site.ad }}{% endblock %}
+{% block icerik %}
+<div class="kap" style="padding-top:48px; padding-bottom:80px">
+  <h1>Bu sayfa bulunamadı</h1>
+  <p class="giris">Aradığınız sayfa kaldırılmış ya da adresi değişmiş olabilir.</p>
+  <div class="dugmeler" style="margin-top:20px">
+    <a class="dugme dugme-ana" href="{{ kok }}/urunler/">Ürün kataloğu</a>
+    <a class="dugme dugme-cizgi" href="{{ kok }}/">Ana sayfa</a>
+  </div>
+</div>
+{% endblock %}

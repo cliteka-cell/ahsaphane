@@ -1,0 +1,48 @@
+# Yaptığımız işler (galeri). Fotoğrafların hepsi dayının kendi işi (Kerem, 2026-12-03).
+#
+# aciklama: SADECE fotoğrafta görüneni anlatır. Ağaç türü veya boya/lake gibi
+#           görerek emin olunamayacak bilgiler, dayı söylemeden yazılmaz.
+# yer:      il/ilçe (Soru 28, isteğe bağlı). Bilinmiyorsa boş bırakılır, sitede görünmez.
+# vitrin:   true olanlar ana sayfada görünür.
+
+isler:
+  - foto: is-beyaz-korkuluk.jpg
+    aciklama: "Beyaz dikme ve babalar, koyu renk küpeşte ve basamaklar"
+    yer: ""
+    vitrin: true
+  - foto: is-ferforje-u.jpg
+    aciklama: "Ahşap küpeşte ve baba, siyah ferforje korkuluk"
+    yer: ""
+    vitrin: true
+  - foto: is-pirinc-korkuluk.jpg
+    aciklama: "Ahşap küpeşte, altın renkli metal korkuluk, ahşap basamaklar"
+    yer: ""
+    vitrin: true
+  - foto: is-doner-basamak.jpg
+    aciklama: "Döner merdivende ahşap basamak, beyaz rıht ve süpürgelik"
+    yer: ""
+    vitrin: false
+  - foto: is-ferforje-dikme.jpg
+    aciklama: "Ahşap küpeşte ve babalar, siyah ferforje dikmeler"
+    yer: ""
+    vitrin: false
+  - foto: is-basamak-dikme.jpg
+    aciklama: "Ahşap basamaklar, beyaz dikmeler ve ahşap küpeşte"
+    yer: ""
+    vitrin: false
+  - foto: is-kavisli-kupeste.jpg
+    aciklama: "Döner merdivende kavisli ahşap küpeşte"
+    yer: ""
+    vitrin: false
+  - foto: is-basamak-kaplama.jpg
+    aciklama: "Ahşap basamak ve rıht kaplama"
+    yer: ""
+    vitrin: false
+  - foto: is-koyu-basamak.jpg
+    aciklama: "Koyu renk ahşap basamaklar, beyaz rıhtlar"
+    yer: ""
+    vitrin: false
+  - foto: is-oluklu-baba.jpg
+    aciklama: "Beyaz dikmeler ve oluklu babalar, siyah küpeşte"
+    yer: ""
+    vitrin: false

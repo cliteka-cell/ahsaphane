@@ -1,0 +1,49 @@
+{# Ortak parçalar: ikonlar, ürün kartı, özellik listesi. #}
+
+{% macro ikon(ad) -%}
+{% if ad == "tel" -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>
+{%- elif ad == "wa" -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.7 4.3 3.8 1.6.7 2.2.7 3 .6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.2-.3-.2-.5-.3z"/></svg>
+{%- elif ad == "harita" -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+{%- elif ad == "posta" -%}
+<svg viewBox="0 0 24 24" aria-hidden="true" width="24" height="24"><path fill="currentColor" d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>
+{%- endif %}
+{%- endmacro %}
+
+{% macro ozellikler(u) -%}
+<dl class="ozellik">
+  <dt>Kesit</dt><dd>{{ u.kesit_cm | kesit }}</dd>
+  <dt>Boy</dt><dd>{{ u.boy_cm | boylar }}</dd>
+  <dt>Ağaç</dt><dd>{{ u.agac | liste }}</dd>
+  <dt>Yüzey</dt><dd>{{ u.yuzey | liste }}</dd>
+  <dt>Durum</dt><dd>{{ u.durum | metin }}</dd>
+</dl>
+{%- endmacro %}
+
+{% macro urun_foto(u, gorsel, yukseklik, tembel=True) -%}
+{% if u.foto is bilinmiyor %}
+<div class="bos"><span class="sor">Sorulacak</span><br>Temiz fotoğraf bekleniyor</div>
+{% else %}
+{{ gorsel.uzun(u.foto, u.kat.tekil ~ " No " ~ u.numara, yukseklik, tembel=tembel) }}
+{% endif %}
+{%- endmacro %}
+
+{% macro urun_karti(u, gorsel) -%}
+<article class="urun">
+  <a class="urun-link" href="{{ kok }}/urun/{{ u.numara }}/">
+    <div class="urun-foto">
+      {{ urun_foto(u, gorsel, 340) }}
+      <span class="urun-no"><span>No</span> {{ u.numara }}</span>
+    </div>
+    <div class="urun-bilgi">
+      <h3>{{ u.kat.tekil }} No {{ u.numara }}</h3>
+      {{ ozellikler(u) }}
+    </div>
+  </a>
+  <div class="urun-alt">
+    <a class="dugme dugme-wa" href="{{ u.wa }}" rel="noopener">{{ ikon("wa") }} Fiyat sor</a>
+  </div>
+</article>
+{%- endmacro %}

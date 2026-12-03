@@ -1,0 +1,39 @@
+# Site bilgileri. Tek doğru kaynak budur: site, PDF katalog ve broşür buradan üretilir.
+#
+# Kurallar:
+#   "?"  = bilinmiyor, dayıya sorulacak. Taslakta sarı "Sorulacak" etiketi olarak görünür.
+#          Yayın modunda (python build.py --yayin) tek bir "?" bile varsa derleme durur.
+#   teyit_bekleyen = değeri yazılı ama dayının onayı henüz gelmemiş alanlar.
+#          Liste boşalmadan yayın modu çalışmaz.
+#
+# Kaynak: dayının 2026-12-03 WhatsApp mesajları (Kerem üzerinden).
+
+ad: "Ahşaphane"                     # Dayının kendi yazdığı başlık. Soru 1: Ahşaphane mi, Merdivenhane mi?
+alt_baslik: "Ahşap Torna İşleri"    # Dayının kendi yazdığı başlık.
+
+telefon: "0507 840 39 81"           # Dayının kişisel numarası.
+whatsapp: "905078403981"            # Aynı numara, uluslararası biçim (wa.me linki için).
+eposta: "ahsaphane6767@gmail.com"
+instagram: "merdivenhane"           # Kullanıcı adı birebir doğrulanmalı.
+
+adres:
+  satir: "Mollabey Mah. No: 14/1"   # Sokak adı bilinmiyor. Soru 4 (konum) ile netleşecek.
+  ilce: "Alaplı"
+  il: "Zonguldak"
+
+harita_konum: "?"                   # Soru 4. Gelince "enlem,boylam" biçiminde yazılacak, ör. "41.1234,31.3456".
+calisma_saatleri: "?"               # Soru 7
+kurulus_yili: "?"                   # Soru 31
+usta_adi: "?"                       # Soru 32: "Ayhan Usta" yazılsın mı?
+
+# Dayının mesajından, birebir:
+agac_turleri: ["Kayın", "Meşe", "Çam"]
+yuzey_secenekleri: ["Lake", "Boya", "Cila", "Ham"]
+satis_turleri: ["Toptan", "?"]      # "parkenden": perakende mi, parke mi? Soru 20.
+
+teyit_bekleyen:
+  - ad          # Soru 1
+  - telefon     # Soru 5: kişisel numara yayınlansın mı?
+  - whatsapp    # Soru 6: bu numarada WhatsApp var mı?
+  - instagram   # Kerem: kullanıcı adını birebir kontrol et
+  - adres       # Soru 4

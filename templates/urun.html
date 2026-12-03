@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block baslik %}{{ urun.kat.tekil }} No {{ urun.numara }} · {{ site.ad }}{% endblock %}
+{% block aciklama %}{{ urun.kat.tekil }} No {{ urun.numara }}. {{ site.ad }}, {{ site.adres.ilce }}. Fiyat için ürün numarasını WhatsApp'tan yazın.{% endblock %}
+{% block cubuk_wa %}{{ urun.wa }}{% endblock %}
+{% block icerik %}
+<div class="kap">
+  <a class="geri" href="{{ kok }}/urunler/#{{ urun.kategori }}">← {{ urun.kat.ad }}</a>
+  <div class="urun-sayfa">
+    <div class="urun-foto">
+      {{ p.urun_foto(urun, gorsel, 720, tembel=False) }}
+      <span class="urun-no"><span>No</span> {{ urun.numara }}</span>
+    </div>
+    <div>
+      <span class="ust-baslik">{{ urun.kat.ad }}</span>
+      <h1>{{ urun.kat.tekil }} No {{ urun.numara }}</h1>
+      {{ p.ozellikler(urun) }}
+      <div class="dugmeler">
+        <a class="dugme dugme-wa" href="{{ urun.wa }}" rel="noopener">{{ p.ikon("wa") }} WhatsApp’tan fiyat sorun</a>
+        <a class="dugme dugme-cizgi" href="{{ tel_link }}">{{ p.ikon("tel") }} Arayın</a>
+      </div>
+      <p class="urun-not">Ararken ya da yazarken <strong>“No {{ urun.numara }}”</strong> demeniz yeterli. Farklı ölçü ya da ağaç için de sorabilirsiniz.</p>
+    </div>
+  </div>
+</div>
+{% set digerleri = urun.kat.urunler %}
+{% if digerleri | length > 1 %}
+<section class="diger">
+  <div class="kap">
+    <h2>Diğer {{ urun.kat.ad | lower }}</h2>
+    <ul class="diger-liste">
+      {% for d in digerleri %}
+      <li><a href="{{ kok }}/urun/{{ d.numara }}/" {% if d.numara == urun.numara %}aria-current="page"{% endif %}>
+        <div class="kucuk">{% if d.foto is bilinmiyor %}<span class="sor">?</span>{% else %}{{ gorsel.uzun(d.foto, "", 180) }}{% endif %}</div>
+        No {{ d.numara }}
+      </a></li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

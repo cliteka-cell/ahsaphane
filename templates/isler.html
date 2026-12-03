@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block baslik %}Yaptığımız İşler · {{ site.ad }}{% endblock %}
+{% block icerik %}
+<div class="kap" style="padding-top:36px; padding-bottom:64px">
+  <h1>Yaptığımız İşler</h1>
+  <p class="giris">Tamamladığımız merdiven ve korkuluk işlerinden bazıları. Benzerini istiyorsanız fotoğrafı WhatsApp’tan bize gönderebilirsiniz.</p>
+  <div class="isler">
+    {% for i in isler %}
+    <figure class="is">
+      {{ gorsel.genis(i.foto, i.aciklama, sizes="(min-width: 960px) 370px, (min-width: 700px) 46vw, 92vw") }}
+      <figcaption>{{ i.aciklama }}{% if i.yer %}, {{ i.yer }}{% endif %}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

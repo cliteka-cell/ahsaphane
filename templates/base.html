@@ -1,0 +1,75 @@
+{% import "_parca.html" as p %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block baslik %}{{ site.ad }} · {{ site.alt_baslik }} · {{ site.adres.ilce }}, {{ site.adres.il }}{% endblock %}</title>
+  <meta name="description" content="{% block aciklama %}{{ site.adres.ilce }}, {{ site.adres.il }}. Ahşap dikme, baba, küpeşte, başlık ve merdiven işleri. Kayın, meşe ve çam. Ürün numarasını WhatsApp'tan yazın, fiyat bilgisi alın.{% endblock %}">
+  {% if taslak %}<meta name="robots" content="noindex, nofollow">{% endif %}
+  <meta name="theme-color" content="#1E2A38">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:site_name" content="{{ site.ad }}">
+  <meta property="og:title" content="{{ self.baslik() }}">
+  <meta property="og:description" content="{{ self.aciklama() }}">
+  {% if taban_url %}
+  <meta property="og:url" content="{{ taban_url }}{{ yol }}">
+  <meta property="og:image" content="{{ taban_url }}/img/og.jpg">
+  {% endif %}
+  <link rel="preload" href="{{ kok }}/static/fonts/sourcesans3-tr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{{ kok }}/static/fonts/fraunces-tr.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ kok }}/static/css/site.css?v={{ css_surum }}">
+  <link rel="icon" href="{{ kok }}/static/img/favicon.svg" type="image/svg+xml">
+</head>
+<body class="cubuklu">
+  {% if taslak %}
+  <div class="taslak" role="note">
+    <div class="kap"><strong>TASLAK:</strong> Bu site henüz yayında değil. Sarı <span class="sor">Sorulacak</span> yazan bilgiler size sorulacak.</div>
+  </div>
+  {% endif %}
+
+  <header class="ust">
+    <div class="kap ust-ic">
+      <a class="marka" href="{{ kok }}/">
+        <span class="marka-ad">{{ site.ad }}</span>
+        <span class="marka-alt">{{ site.alt_baslik }}</span>
+      </a>
+      <a class="ust-tel" href="{{ tel_link }}">{{ p.ikon("tel") }} {{ site.telefon }}</a>
+    </div>
+    <nav class="menu" aria-label="Ana menü">
+      <ul>
+        <li><a href="{{ kok }}/urunler/" {% if sayfa == "urunler" %}aria-current="page"{% endif %}>Ürünler</a></li>
+        <li><a href="{{ kok }}/isler/" {% if sayfa == "isler" %}aria-current="page"{% endif %}>İşlerimiz</a></li>
+        <li><a href="{{ kok }}/#iletisim">İletişim</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="icerik">
+    {% block icerik %}{% endblock %}
+  </main>
+
+  <footer class="alt">
+    <div class="kap alt-ic">
+      <div>
+        <span class="marka-ad">{{ site.ad }}</span>
+        <div>{{ site.alt_baslik }}</div>
+      </div>
+      <address class="adres" style="font-size:1.05rem">
+        {{ site.adres.satir }}<br>{{ site.adres.ilce }} / {{ site.adres.il }}
+      </address>
+      <div>
+        <a href="{{ tel_link }}">{{ site.telefon }}</a><br>
+        <a href="mailto:{{ site.eposta }}">{{ site.eposta }}</a><br>
+        <a href="https://www.instagram.com/{{ site.instagram }}/" rel="noopener">Instagram: @{{ site.instagram }}</a>
+      </div>
+    </div>
+  </footer>
+
+  <nav class="alt-cubuk" aria-label="Hızlı iletişim">
+    <a class="dugme dugme-ana" href="{{ tel_link }}">{{ p.ikon("tel") }} Ara</a>
+    <a class="dugme dugme-wa" href="{% block cubuk_wa %}{{ wa_genel }}{% endblock %}" rel="noopener">{{ p.ikon("wa") }} WhatsApp</a>
+  </nav>
+</body>
+</html>
